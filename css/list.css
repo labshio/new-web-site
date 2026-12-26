@@ -35,6 +35,12 @@
     overflow-wrap: anywhere;
 }
 
+.entry-author {
+    flex: 0 0 160px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
 .entry-link:hover .entry-title,
 .entry-link:focus-visible .entry-title {
     text-decoration: underline;
@@ -63,8 +69,16 @@
     }
 
     .entry-link {
-        gap: 15px;
+        flex-wrap: wrap;
+        gap: 2px 15px;
         padding: 14px 0;
+    }
+
+    /* スマホでは題名の下に著者名を置く（日付の幅 76px + 間隔 15px だけ字下げ） */
+    .entry-author {
+        flex: 0 0 100%;
+        padding-left: 91px;
+        font-size: 13px;
     }
 
     .entry-date {

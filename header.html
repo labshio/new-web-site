@@ -1,8 +1,51 @@
+<style>
+    /* ロゴマークのアニメーション：動きは js/logo.js で設定 */
+    .logo a { position: relative; }
+
+    /* logo.png は文字の部分だけを表示し、マークは上に重ねた SVG で描く */
+    .logo .logo-image { clip-path: inset(0 0 0 32%); }
+
+    .logo-mark {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        pointer-events: none;
+        transition: opacity 0.3s;
+    }
+
+    .logo-mark rect { fill: transparent; pointer-events: all; }
+
+    .logo-mark path {
+        fill: none;
+        stroke: #3b448a;
+        stroke-width: 8.3;
+        /* 回転・伸び縮みの中心を、それぞれの線の真ん中にする */
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    .logo a:hover .logo-image,
+    .logo a:hover .logo-mark { opacity: 0.8; }
+</style>
 <header>
     <div class="logo">
         <a href="index.html">
             <img src="img/logo.png" alt="Shiozaki Lab." class="logo-image">
+            <svg class="logo-mark" viewBox="0 0 591 115" aria-hidden="true">
+                <rect width="183" height="115"/>
+                <path pathLength="100" d="M6 21L22 5"/>
+                <path pathLength="100" d="M6 50L51 4"/>
+                <path pathLength="100" d="M6 79L80 4"/>
+                <path pathLength="100" d="M6 110L111 4"/>
+                <path pathLength="100" d="M35 110L140 5"/>
+                <path pathLength="100" d="M65 110L171 4"/>
+                <path pathLength="100" d="M94 110L171 34"/>
+                <path pathLength="100" d="M125 110L171 64"/>
+                <path pathLength="100" d="M154 110L171 93"/>
+            </svg>
         </a>
     </div>
 </header>
-

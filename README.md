@@ -20,6 +20,7 @@ NEW-WEB-SITE/
 │   └── logo.png            # ロゴ画像のみ
 ├── js/
 │   ├── categories.js       # カテゴリの表示方法（カード／リスト）の設定
+│   ├── logo.js             # ロゴマークのアニメーション
 │   └── sheets.js           # Google Sheets 連携（URLをここに設定）
 ├── footer.html             # 共通フッター
 ├── header.html             # 共通ヘッダー
@@ -45,6 +46,7 @@ NEW-WEB-SITE/
 | **title** | ◎ | タイトル | `SUPERTIGHTCITY` |
 | **date** | ◎ | 日付（YYYYMM形式） | `201907` |
 | **tags** | ◎ | カテゴリ（下記から1つ選択） | `Research` |
+| **author** | | 著者名。# Thesis のリストで題名の右に表示 | `塩研 太郎` |
 | **image_url** | ◎ | メイン画像のURL（Flickr など）。リスト表示のカテゴリでは空欄でもよい | `https://live.staticflickr.com/...` |
 | **description** | | 説明文（Ctrl+Enterで段落分け） | `一段落目の説明` |
 | **image_url_2** | | 追加画像1のURL | `https://live.staticflickr.com/...` |

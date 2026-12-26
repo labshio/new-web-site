@@ -6,7 +6,7 @@
     <title>shiozaki_lab_projects</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/projects.css">
-    <link rel="stylesheet" href="css/list.css">
+    <link rel="stylesheet" href="css/list.css?v=2">
     <link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
@@ -29,6 +29,7 @@
 
     <script src="js/sheets.js"></script>
     <script src="js/categories.js"></script>
+    <script src="js/logo.js"></script>
 
     <script>
         // ヘッダーとフッターを読み込む
@@ -71,6 +72,14 @@
             title.textContent = project.title;
 
             link.append(date, title);
+
+            // 著者名（author 列。空欄なら何も出さない）
+            if (project.author) {
+                const author = document.createElement('span');
+                author.className = 'entry-author';
+                author.textContent = project.author;
+                link.appendChild(author);
+            }
             item.appendChild(link);
             return item;
         }

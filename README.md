@@ -12,16 +12,19 @@
 NEW-WEB-SITE/
 ├── css/
 │   ├── footer.css          # フッター
+│   ├── list.css            # リストページ
 │   ├── project-detail.css  # 詳細ページ
 │   ├── projects.css        # メインページ・カード
 │   └── style.css           # 共通スタイル
 ├── img/
 │   └── logo.png            # ロゴ画像のみ
 ├── js/
+│   ├── categories.js       # カテゴリの表示方法（カード／リスト）の設定
 │   └── sheets.js           # Google Sheets 連携（URLをここに設定）
 ├── footer.html             # 共通フッター
 ├── header.html             # 共通ヘッダー
 ├── index.html              # メインページ（カードをスプレッドシートから動的生成）
+├── list.html               # リストページ（Thesis）
 ├── project.html            # 詳細ページ（スプレッドシートから動的生成）
 └── README.md
 ```
@@ -42,7 +45,7 @@ NEW-WEB-SITE/
 | **title** | ◎ | タイトル | `SUPERTIGHTCITY` |
 | **date** | ◎ | 日付（YYYYMM形式） | `201907` |
 | **tags** | ◎ | カテゴリ（下記から1つ選択） | `Research` |
-| **image_url** | ◎ | メイン画像のURL（Flickr など） | `https://live.staticflickr.com/...` |
+| **image_url** | ◎ | メイン画像のURL（Flickr など）。リスト表示のカテゴリでは空欄でもよい | `https://live.staticflickr.com/...` |
 | **description** | | 説明文（Ctrl+Enterで段落分け） | `一段落目の説明` |
 | **image_url_2** | | 追加画像1のURL | `https://live.staticflickr.com/...` |
 | **image_url_3** | | 追加画像2のURL | `https://live.staticflickr.com/...` |
@@ -51,6 +54,11 @@ NEW-WEB-SITE/
 | **published** | | `FALSE` にするとサイトに表示されない（下書き） | `FALSE` |
 
 **tags の選択肢：** `Design` / `Research` / `Thesis` / `Reading` / `Publication` / `Event`
+
+- `Design` / `Research` / `Reading` / `Publication` / `Event`：# Projects に画像カードで表示
+- `Thesis`：# Thesis の専用ページに文字だけのリストで表示
+
+この振り分けは `js/categories.js` の `PROJECT_TAGS` と `LIST_CATEGORIES` で変更できます。
 
 ### 3. 保存するだけで反映される
 

@@ -17,24 +17,18 @@
     <!-- ヘッダーをインクルード -->
     <div id="header-container"></div>
 
-    <!-- ページタイトルとソートボタン -->
+    <!-- ページ切り替え（# Projects / # Thesis）とソートボタン -->
     <div class="page-title">
         <div class="title-container">
-            <h2 class="title-text"># Projects</h2>
+            <div class="section-nav" id="section-nav" role="navigation" aria-label="カテゴリ"></div>
             <div class="sort-button" data-sort="desc">↓ New</div>
         </div>
     </div>
 
-    <!-- タグフィルター部分 -->
+    <!-- タグフィルター部分（All 以外は js/categories.js の PROJECT_TAGS から生成） -->
     <div class="tag-filter-section">
         <div class="tag-filters">
             <span class="tag-filter active" data-tag="All"># All</span>
-            <span class="tag-filter" data-tag="Design"># Design</span>
-            <span class="tag-filter" data-tag="Research"># Research</span>
-            <span class="tag-filter" data-tag="Thesis"># Thesis</span>
-            <span class="tag-filter" data-tag="Reading"># Reading</span>
-            <span class="tag-filter" data-tag="Publication"># Publication</span>
-            <span class="tag-filter" data-tag="Event"># Event</span>
         </div>
     </div>
 
@@ -49,6 +43,7 @@
 
     <!-- Google Sheets 連携モジュール -->
     <script src="js/sheets.js"></script>
+    <script src="js/categories.js"></script>
 
     <script>
         // ヘッダーとフッターを読み込む
@@ -163,6 +158,17 @@
             const loadingScreen = document.getElementById('loading');
             const grid = document.getElementById('projects-grid');
 
+            // ページ切り替えとタグフィルターを生成
+            renderSectionNav('Projects');
+            const tagFilterContainer = document.querySelector('.tag-filters');
+            PROJECT_TAGS.forEach(tag => {
+                const filter = document.createElement('span');
+                filter.className = 'tag-filter';
+                filter.setAttribute('data-tag', tag);
+                filter.textContent = `# ${tag}`;
+                tagFilterContainer.appendChild(filter);
+            });
+
             // サイト名アニメーション（1.5s）が完了するまでの最低表示時間
             const minDisplay = new Promise(resolve => setTimeout(resolve, 1500));
 
@@ -170,7 +176,8 @@
             const contentReady = fetchProjects()
                 .then(projects => {
                     grid.innerHTML = ''; // 「読み込み中...」を消去
-                    projects.forEach(project => {
+                    // 論文などリストページの項目は、ここには表示しない
+                    projects.filter(p => !isListOnly(p)).forEach(project => {
                         grid.appendChild(createProjectCard(project));
                     });
                     sortProjectsByDate('desc'); // 初期表示は新しい順

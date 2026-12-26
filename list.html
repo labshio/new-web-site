@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shiozaki_lab_projects</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/list.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+    <!-- ヘッダーをインクルード -->
+    <div id="header-container"></div>
+
+    <!-- ページ切り替えとソートボタン -->
+    <div class="page-title">
+        <div class="title-container">
+            <div class="section-nav" id="section-nav" role="navigation" aria-label="カテゴリ"></div>
+            <div class="sort-button" data-sort="desc">↓ New</div>
+        </div>
+    </div>
+
+    <!-- リスト（スプレッドシートから動的生成） -->
+    <p class="list-message" id="list-message">読み込み中...</p>
+    <ul class="entry-list" id="entry-list" hidden></ul>
+
+    <div id="footer-container"></div>
+
+    <script src="js/sheets.js"></script>
+    <script src="js/categories.js"></script>
+
+    <script>
+        // ヘッダーとフッターを読み込む
+        ['header', 'footer'].forEach(name => {
+            fetch(`${name}.html`)
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById(`${name}-container`).innerHTML = data;
+                });
+        });
+
+        const list = document.getElementById('entry-list');
+        const message = document.getElementById('list-message');
+        const sortButton = document.querySelector('.sort-button');
+
+        // URLの ?category= で表示するカテゴリを決める
+        const category = new URLSearchParams(window.location.search).get('category');
+        let entries = [];
+
+        // 201907 → 2019.07 ／ 20190715 → 2019.07.15（それ以外はそのまま）
+        function formatDate(date) {
+            const m = /^(\d{4})(\d{2})(\d{2})?$/.exec(date || '');
+            return m ? m.slice(1).filter(Boolean).join('.') : (date || '');
+        }
+
+        function createEntry(project) {
+            const item = document.createElement('li');
+
+            const link = document.createElement('a');
+            link.className = 'entry-link';
+            link.href = `project.html?id=${encodeURIComponent(project.id)}` +
+                `&from=${encodeURIComponent(category)}`;
+
+            const date = document.createElement('span');
+            date.className = 'entry-date';
+            date.textContent = formatDate(project.date);
+
+            const title = document.createElement('span');
+            title.className = 'entry-title';
+            title.textContent = project.title;
+
+            link.append(date, title);
+            item.appendChild(link);
+            return item;
+        }
+
+        function renderList(order) {
+            const sorted = [...entries].sort((a, b) => {
+                const result = (a.date || '').localeCompare(b.date || '');
+                return order === 'desc' ? -result : result;
+            });
+            list.replaceChildren(...sorted.map(createEntry));
+        }
+
+        renderSectionNav(category);
+
+        if (!LIST_CATEGORIES.includes(category)) {
+            message.textContent = '指定されたカテゴリが見つかりませんでした。';
+            sortButton.hidden = true;
+        } else {
+            document.title = `${category} | shiozaki_lab_projects`;
+
+            fetchProjects()
+                .then(projects => {
+                    entries = projects.filter(p => getTags(p).includes(category));
+                    if (entries.length === 0) {
+                        message.textContent = 'まだ登録がありません。';
+                        return;
+                    }
+                    renderList(sortButton.getAttribute('data-sort'));
+                    message.hidden = true;
+                    list.hidden = false;
+                })
+                .catch(err => {
+                    message.textContent = 'データの読み込みに失敗しました。';
+                    console.error('スプレッドシート読み込みエラー:', err);
+                });
+        }
+
+        sortButton.addEventListener('click', function () {
+            const order = this.getAttribute('data-sort') === 'desc' ? 'asc' : 'desc';
+            this.setAttribute('data-sort', order);
+            this.textContent = order === 'desc' ? '↓ New' : '↑ Old';
+            renderList(order);
+        });
+    </script>
+</body>
+</html>

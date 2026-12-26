@@ -83,6 +83,26 @@ nav ul li a:hover {
     margin: 0;
 }
 
+/* ページ切り替え（# Projects / # Thesis） */
+.section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 25px;
+}
+
+.section-link {
+    color: #3f4691;
+    opacity: 0.45;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.section-link:hover,
+.section-link:focus-visible,
+.section-link.active {
+    opacity: 1;
+}
+
 /* タグフィルター部分のスタイル */
 .tag-filter-section {
     padding: 10px 0px 20px 50px;
